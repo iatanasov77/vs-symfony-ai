@@ -1,0 +1,19 @@
+
+1. Test OpenAi
+    curl https://api.openai.com/v1/responses \
+      -H "Content-Type: application/json" \
+      -H "Authorization: Bearer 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" \
+      -d '{
+        "model": "gpt-6-luna",
+        "input": "write a haiku about ai",
+        "store": true
+      }'
+
+2. Call from Service
+    Инжектирай PlatformInterface и подай класа в опцията response_format
+    
+    $bag = new MessageBag(Message::forSystem('Извлечи данни.'), Message::ofUser($text));
+    $res = $this->platform->invoke('gpt-4o-mini', $bag, ['response_format' => InvoiceData::class]);
+    /** @var InvoiceData $dto */
+    $dto = $res->asObject();
+
