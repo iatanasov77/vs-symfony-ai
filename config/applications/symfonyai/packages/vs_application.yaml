@@ -164,6 +164,19 @@ vs_application:
                         route: vs_api_test_wamp_client_2
                         attributes:
                             forTheme: application-extended-velzon-saas
+            
+            test_ai_platform:
+                name: vs_application.menu.test_ai_platform
+                uri: "javascript:;"
+                attributes:
+                    iconClass: "fa-solid fa-microchip-ai"
+                childs:
+                    gpt_6_luna:
+                        name: GPT-6 Luna
+                        route: app_test_openai_model_gpt_6_luna
+                    gpt_4o_mini:
+                        name: GPT-4o Mini
+                        route: app_test_openai_model_gpt_4o_mini
 
         profileMenu:
             profile:

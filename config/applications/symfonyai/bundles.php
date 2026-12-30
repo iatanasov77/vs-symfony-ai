@@ -55,4 +55,6 @@ return [
     //                      No identifier/primary key specified for Entity "App\\Entity\\Api\\RefreshToken"
     Lexik\Bundle\JWTAuthenticationBundle\LexikJWTAuthenticationBundle::class => ['all' => true],
     Gesdinet\JWTRefreshTokenBundle\GesdinetJWTRefreshTokenBundle::class => ['all' => true],
+    
+    Symfony\AI\AiBundle\AiBundle::class => ['all' => true],
 ];
