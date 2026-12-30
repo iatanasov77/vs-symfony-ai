@@ -5,4 +5,5 @@ vs_application:
         
         admin_panel: Admin Panel
 
-
+        test_ai_platform: Test AI Platform
+        test_open_ai: Test Open AI

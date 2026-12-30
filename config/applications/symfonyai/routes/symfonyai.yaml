@@ -1,0 +1,7 @@
+app_test_openai_model_gpt_6_luna:
+    path: /ai-platform/test-openai/gpt-6-luna
+    controller: App\Controller\SymfonyAi\AiPlatformController::testOpenAiModelGPT6Luna
+
+app_test_openai_model_gpt_4o_mini:
+    path: /ai-platform/test-openai/gpt-4o-mini
+    controller: App\Controller\SymfonyAi\AiPlatformController::testOpenAiModelGPT4oMini

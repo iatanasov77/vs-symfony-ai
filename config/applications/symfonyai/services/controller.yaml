@@ -193,3 +193,9 @@ services:
         autowire: true
         arguments:
             - '@app_websocket_client_factory'
+    
+    App\Controller\SymfonyAi\AiPlatformController:
+        tags: ['controller.service_arguments']
+        autowire: true
+        arguments:
+            - '@ai.platform.openai'
