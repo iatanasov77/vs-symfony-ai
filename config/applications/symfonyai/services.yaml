@@ -1,0 +1,77 @@
+imports:
+    - { resource: services/security.yaml }
+    - { resource: services/controller.yaml }
+    - { resource: services/form.yaml }
+    - { resource: services/menu.yaml }
+    - { resource: services/uploader.yaml }
+    - { resource: services/widgets.yaml }
+    - { resource: services/websocket.yaml }
+    
+parameters:
+    locale: 'en_US'
+
+    vankosoft_host: '%env(HOST)%'
+    applicationIcon: 'build/default/images/superman.svg'
+    applicationCompany: 'VankoSoft'
+    applicationTitle: 'SymfonyAi'
+    hasTopSearch: false
+    
+    vs_application.version: !php/const App\SymfonyAiKernel::VERSION
+    vs_application.public_dir: "%kernel.project_dir%/public/symfonyai"
+    vs_application.taxon_repository_throw_exception: false
+    
+    # Maintenance Mode
+    vs_application.maintenance_template: 'maintenance.html.twig'
+    
+    ########################################################
+    # Contact Page
+    ########################################################
+    vs_application.contact_email: 'info@vankosoft.org'
+    vs_application.contact.show_map: true
+    vs_application.contact.show_address: true
+    vs_application.contact.show_phone: true
+    vs_application.contact.google_map: 'https://maps.google.co.uk/maps?f=q&amp;source=s_q&amp;hl=en&amp;geocode=&amp;q=18+California,+Fresno,+CA,+United+States&amp;aq=0&amp;oq=18+California+united+state&amp;sll=39.9589,-120.955336&amp;sspn=0.007114,0.016512&amp;ie=UTF8&amp;hq=&amp;hnear=18,+Fresno,+California+93727,+United+States&amp;t=m&amp;ll=36.732762,-119.695787&amp;spn=0.017197,0.100336&amp;z=14&amp;output=embed'
+    vs_application.contact.google_large_map: 'https://maps.google.co.uk/maps?f=q&amp;source=embed&amp;hl=en&amp;geocode=&amp;q=18+California,+Fresno,+CA,+United+States&amp;aq=0&amp;oq=18+California+united+state&amp;sll=39.9589,-120.955336&amp;sspn=0.007114,0.016512&amp;ie=UTF8&amp;hq=&amp;hnear=18,+Fresno,+California+93727,+United+States&amp;t=m&amp;ll=36.732762,-119.695787&amp;spn=0.017197,0.100336&amp;z=14'
+    
+    ########################################################
+    # User Login Service Parmeters
+    ########################################################
+    vs_users.login_route: 'app_login'
+    vs_users.login_by: 'username'
+    vs_users.default_redirect: 'app_home'
+    vs_users.form_create_account: false
+    
+    # The cookie_lifetime would be set to a relatively high value, 
+    # and the garbage collection gc_maxlifetime would be set to destroy sessions at whatever the desired idle period is.
+    #########################################################################################################################
+    vs_users.gc_maxlifetime: 1800   # 30 minutes
+    vs_users.cookie.domain: '%env(COOKIE_DOMAIN)%'
+    vs_users.cookie.lifetime: 86400 # 24 hours
+    
+    vs_payment.checkout.throw_exception_on_payment_done: false
+    vs_payment.shopping_cart_redirect_on_payment_done: 'app_home'
+    vs_payment.pricing_plans_redirect_on_payment_done: 'vs_payment_pricing_plans'
+
+services:
+    _defaults:
+        autowire: true      # Automatically injects dependencies in your services.
+        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+
+    App\:
+        resource: '../../../src/*'
+        exclude:
+            - '../../../src/DataFixtures/'
+            - '../../../src/DependencyInjection/'
+            - '../../../src/Entity/'
+            - '../../../src/Form/'
+            - '../../../src/Tests/'
+            - '../../../src/Component/'
+            - '../../../src/Controller/'
+            - '../../../src/Widgets/'
+            - '../../../src/SymfonyAiKernel.php'
+        autowire: true
+
+    # add more service definitions when explicit configuration is needed
+    # please note that last definitions always *replace* previous ones
+    
+    

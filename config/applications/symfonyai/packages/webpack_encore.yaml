@@ -1,0 +1,21 @@
+framework:
+    assets:
+        packages:
+            default:
+                json_manifest_path: '%kernel.project_dir%/public/symfonyai/build/default/manifest.json'
+            adminpanel-velzondefault:
+                json_manifest_path: '%kernel.project_dir%/public/shared_assets/build/adminpanel-velzondefault/manifest.json'
+            adminpanel-velzonchild:
+                json_manifest_path: '%kernel.project_dir%/public/shared_assets/build/adminpanel-velzonchild/manifest.json'
+            applicationextended-velzonsaas-theme:
+                json_manifest_path: '%kernel.project_dir%/public/shared_assets/build/applicationextended-velzonsaas-theme/manifest.json'
+            bootstrap-shop-theme:
+                json_manifest_path: '%kernel.project_dir%/public/shared_assets/build/bootstrap-shop-theme/manifest.json'
+webpack_encore:
+    output_path: '%kernel.project_dir%/public/symfonyai/build/default'
+    builds:
+        defaultConfig: '%kernel.project_dir%/public/symfonyai/build/default'
+        AdminpanelVelzondefault: '%kernel.project_dir%/public/shared_assets/build/adminpanel-velzondefault'
+        AdminpanelVelzonchild: '%kernel.project_dir%/public/shared_assets/build/adminpanel-velzonchild'
+        ApplicationextendedVelzonsaasTheme: '%kernel.project_dir%/public/shared_assets/build/applicationextended-velzonsaas-theme'
+        BootstrapShopTheme: '%kernel.project_dir%/public/shared_assets/build/bootstrap-shop-theme'

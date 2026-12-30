@@ -1,0 +1,29 @@
+framework:
+    messenger:
+        default_bus: async
+        
+        # Uncomment this (and the failed transport below) to send failed messages to this transport for later handling.
+        # failure_transport: failed
+        
+        buses:
+            async: ~
+            doctrine.bus: ~
+        
+        transports:
+            # https://symfony.com/doc/current/messenger.html#transport-configuration
+            async: "%env(MAILER_DSN)%"
+            doctrine_bus: '%env(DOCTRINE_TRANSPORT_DSN)%'
+
+        routing:
+            # Route your messages to the transports
+            'Symfony\Component\Mailer\Messenger\SendEmailMessage': async
+            'Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\Message\SampleMessage': doctrine_bus
+            'Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\Message\DoctrineMessage': doctrine_bus
+
+# when@test:
+#    framework:
+#        messenger:
+#            transports:
+#                # replace with your transport name here (e.g., my_transport: 'in-memory://')
+#                # For more Messenger testing tools, see https://github.com/zenstruck/messenger-test
+#                async: 'in-memory://'

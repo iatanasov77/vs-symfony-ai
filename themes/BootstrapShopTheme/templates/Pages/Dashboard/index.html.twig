@@ -1,0 +1,15 @@
+{% extends "base.html.twig" %}
+
+{% block home_slider %}
+    {% include 'Layout/slider.html.twig' %}
+{% endblock %}
+
+{% block content %}
+    {% include 'Partial/featured-products.html.twig' %}
+    {% include 'Partial/latest-products.html.twig' %}
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {{ encore_entry_script_tags( 'js/product-listing', null, 'BootstrapShopTheme'  ) }}
+{% endblock %}

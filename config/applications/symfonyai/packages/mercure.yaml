@@ -1,0 +1,17 @@
+mercure:
+    hubs:
+        default:
+            url: '%env(MERCURE_URL)%'
+            public_url: '%env(MERCURE_PUBLIC_URL)%'
+            protocol_version: '1.0'
+            
+            jwt:
+                secret: '%env(MERCURE_JWT_SECRET)%'
+                publish: '*'
+                
+                # Define the required default claims here:
+                claims:
+                    aud: 'http://mercure-hub.game-platform.lh/.well-known/mercure'
+                    iss: 'https://localhost'
+                    sub: 'my-service-subject'
+                    client_id: 'https://localhost'
